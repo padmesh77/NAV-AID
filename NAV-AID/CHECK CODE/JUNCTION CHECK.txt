@@ -1,0 +1,119 @@
+#include <LiquidCrystal.h>
+
+// ---------- LCD ----------
+LiquidCrystal lcd(23, 22, 19, 18, 17, 16);
+
+// ---------- ROAD A ----------
+const int A_RED    = 13;
+const int A_AMBER  = 12;
+const int A_GREEN  = 14;
+
+// ---------- ROAD B ----------
+const int B_RED    = 27;
+const int B_AMBER  = 26;
+const int B_GREEN  = 25;
+
+void setup() {
+
+  // Road A LEDs
+  pinMode(A_RED, OUTPUT);
+  pinMode(A_AMBER, OUTPUT);
+  pinMode(A_GREEN, OUTPUT);
+
+  // Road B LEDs
+  pinMode(B_RED, OUTPUT);
+  pinMode(B_AMBER, OUTPUT);
+  pinMode(B_GREEN, OUTPUT);
+
+  // LCD
+  lcd.begin(16, 2);
+
+  lcd.setCursor(0, 0);
+  lcd.print("NAV-AID");
+  lcd.setCursor(0, 1);
+  lcd.print("Junction Test");
+
+  delay(2000);
+
+  lcd.clear();
+}
+
+void loop() {
+
+  // =====================
+  // ROAD A
+  // =====================
+
+  // RED
+  allLightsOff();
+  digitalWrite(A_RED, HIGH);
+
+  showSignal("ROAD A", "RED");
+  delay(1000);
+
+  // AMBER
+  allLightsOff();
+  digitalWrite(A_AMBER, HIGH);
+
+  showSignal("ROAD A", "AMBER");
+  delay(1000);
+
+  // GREEN
+  allLightsOff();
+  digitalWrite(A_GREEN, HIGH);
+
+  showSignal("ROAD A", "GREEN");
+  delay(1000);
+
+
+  // =====================
+  // ROAD B
+  // =====================
+
+  // RED
+  allLightsOff();
+  digitalWrite(B_RED, HIGH);
+
+  showSignal("ROAD B", "RED");
+  delay(1000);
+
+  // AMBER
+  allLightsOff();
+  digitalWrite(B_AMBER, HIGH);
+
+  showSignal("ROAD B", "AMBER");
+  delay(1000);
+
+  // GREEN
+  allLightsOff();
+  digitalWrite(B_GREEN, HIGH);
+
+  showSignal("ROAD B", "GREEN");
+  delay(1000);
+}
+
+
+// Turn OFF all traffic LEDs
+void allLightsOff() {
+
+  digitalWrite(A_RED, LOW);
+  digitalWrite(A_AMBER, LOW);
+  digitalWrite(A_GREEN, LOW);
+
+  digitalWrite(B_RED, LOW);
+  digitalWrite(B_AMBER, LOW);
+  digitalWrite(B_GREEN, LOW);
+}
+
+
+// Display current state on LCD
+void showSignal(String road, String signal) {
+
+  lcd.clear();
+
+  lcd.setCursor(0, 0);
+  lcd.print(road);
+
+  lcd.setCursor(0, 1);
+  lcd.print(signal);
+}
